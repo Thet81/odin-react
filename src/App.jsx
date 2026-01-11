@@ -2,32 +2,42 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+import Greeting from './Greeting'
+import GeekForGeek from './GeekForGeek'
+import Test from './Test'
+import Animal from './Animals'
 
-function App() {
-  const [count, setCount] = useState(0)
 
+function List (props) {
+
+  // if (!props.animals) {
+  //   return <div>Loading... </div>
+  // }
+
+  // if (props.animals.length === 0) {
+  //   return <div>There are no animals in the list!</div>
+  // }
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      {!props.animals && <div>Loading... </div>}
+     { props.animals && props.animals.length > 0 && ( 
+        <ul>
+             {props.animals.map((animal)=> {
+                return <li key={animal}>{animal}</li>
+             })}
+        </ul>)
+      }
+      { props.animals && props.animals.length === 0 && <div>There is no animals</div>}
+    </>
+    )
+}
+function App() {
+  const [count, setCount] = useState(0)
+  // const animals = ["Dog","Cat","Pig","Duck","Larva"]
+  const animals = []
+  return (
+    <>
+      <List animals={animals}/>
     </>
   )
 }
